@@ -1,0 +1,25 @@
+name: Mini Server CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run basic checks
+        run: |
+          echo "Running CI for mini-server"
+          pwd
+          ls -la
+
+
+
+
