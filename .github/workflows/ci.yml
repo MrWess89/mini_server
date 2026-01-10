@@ -14,11 +14,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Run basic checks
-        run: |
-          echo "Running CI for mini-server"
-          pwd
-          ls -la
+      - name: Install ShellCheck
+        run: sudo apt-get update && sudo apt-get install -y shellcheck
+
+      - name: Lint shell scripts
+        run: shellcheck scripts/*.sh
+
+      - name: Run server script
+        run: ./scripts/start.sh
 
 
 
